@@ -96,8 +96,16 @@ container and fails loudly on drift.
 > [#2238](https://github.com/xerj-org/xerj/issues/2238) and
 > [#1940](https://github.com/xerj-org/xerj/issues/1940). rc.99 with the engine-side
 > limits in [`xerj.toml`](xerj.toml) serves the full multi-pack corpus at a few hundred
-> MB steady, so the cap is 4 GB. Keep the engine limits wired: they are what bounds the
-> restore bursts.
+> MB steady, so the cap is 4 GB. Keep the engine limits wired: with them, serving and
+> rebooting restored packs stay predictable.
+>
+> Pulling packs is not the same as serving them: on rc.99 a post-restore memory burst
+> can OOM-kill the container (exit 137) even at this 4 GB posture - engine limits do
+> not bound it (upstream [#2399](https://github.com/xerj-org/xerj/issues/2399)). If the
+> container dies shortly after a pull, the pack's data is already on disk: `docker
+> start` the container and the restored indices serve normally. Do not retry the same
+> pull in a loop; treat the crash as the pull's outcome until upstream bounds restore
+> memory.
 
 ## Content isolation (read this before trusting an answer)
 
