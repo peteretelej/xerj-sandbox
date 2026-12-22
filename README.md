@@ -127,10 +127,11 @@ Version and checksums are pinned together at the top of the `Dockerfile`. To upg
 all three `ARG`s in one commit after reading the upstream release notes. A checksum that
 fails at build time is a stop sign, not an obstacle: do not "fix" it by removing the check.
 
-A weekly CI check (`release watch`) opens an issue when the latest upstream release
-differs from the pinned one, with the bump checklist. Bumps stay manual and reviewable by
-design: a pin is deliberate adoption, and a fast upstream fix deserves the same review as
-anything else upstream ships.
+A CI check (`release watch`) opens an issue when the latest upstream release differs from
+the pinned one, with the bump checklist. It runs only when triggered manually (Actions tab,
+or `gh workflow run release-watch.yml`), so run it before upgrading or on your own cadence.
+Bumps stay manual and reviewable by design: a pin is deliberate adoption, and a fast
+upstream fix deserves the same review as anything else upstream ships.
 
 ## Tests
 

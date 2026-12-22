@@ -1,8 +1,6 @@
 name: release watch
 
 on:
-  schedule:
-    - cron: "23 6 * * 1" # weekly, Mondays
   workflow_dispatch:
 
 permissions:
